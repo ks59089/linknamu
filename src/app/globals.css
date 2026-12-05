@@ -1,26 +1,68 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #fdf6ec;
+  --foreground: #2b2420;
+  --bg-gradient: linear-gradient(165deg, #fffaf2 0%, #fdf1e4 45%, #fbe1cf 100%);
+  --glow-1: rgba(255, 196, 160, 0.45);
+  --glow-2: rgba(255, 226, 186, 0.55);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-pretendard), -apple-system, BlinkMacSystemFont,
+    system-ui, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --background: #1c1714;
+    --foreground: #f5ece4;
+    --bg-gradient: linear-gradient(165deg, #241d19 0%, #1f1916 50%, #2a1e18 100%);
+    --glow-1: rgba(214, 120, 72, 0.22);
+    --glow-2: rgba(232, 170, 110, 0.14);
   }
 }
 
-body {
+html {
   background: var(--background);
+}
+
+body {
+  position: relative;
+  background: var(--bg-gradient);
+  background-attachment: fixed;
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+  letter-spacing: -0.01em;
+  word-break: keep-all;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* 은은한 빛 번짐: 글래스 카드 뒤에 비칠 색감을 만들어 줌 */
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  z-index: -1;
+  border-radius: 9999px;
+  filter: blur(80px);
+  pointer-events: none;
+}
+
+body::before {
+  width: 22rem;
+  height: 22rem;
+  top: -6rem;
+  right: -8rem;
+  background: var(--glow-1);
+}
+
+body::after {
+  width: 20rem;
+  height: 20rem;
+  bottom: -6rem;
+  left: -8rem;
+  background: var(--glow-2);
 }
